@@ -6,6 +6,8 @@ services:
     container_name: gotify
     environment:
       - TZ=America/New_York
+      - GOTIFY_SERVER_TRUSTEDPROXIES=172.21.3.0/24,fda6:80d8:cf96::/64
+      - GOTIFY_SERVER_SECURECOOKIE=true
     networks:
       - arr
     volumes:
