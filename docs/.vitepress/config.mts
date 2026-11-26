@@ -36,8 +36,8 @@ export default defineConfig({
               {text: 'Install Fedora Server', link: '/Install fedora server'},
               {text: 'Configure Secure Boot', link: '/Configure secure boot'},
               {text: 'Install and configure Zsh (Optional)', link: '/Install and configure zsh optional'},
-              {text: 'Install Cockpit', link: '/Install cockpit'},
               {text: 'Register DDNS (Optional)', link: '/Register ddns optional'},
+              {text: 'Install Cockpit', link: '/Install cockpit'},
               {text: 'Configure users', link: '/Configure users'},
               {text: 'Install ZFS', link: '/Install zfs'},
               {
@@ -141,8 +141,8 @@ export default defineConfig({
                   {text: 'Instalar Fedora Server', link: '/Install fedora server'},
                   {text: 'Configurar Secure Boot', link: '/Configure secure boot'},
                   {text: 'Instalar y configurar Zsh (Opcional)', link: '/Install and configure zsh optional'},
-                  {text: 'Instalar Cockpit', link: '/Install cockpit'},
                   {text: 'Registrar DDNS (Optional)', link: '/Register ddns optional'},
+                  {text: 'Instalar Cockpit', link: '/Install cockpit'},
                   {text: 'Configurar usuarios', link: '/Configure users'},
                   {text: 'Instalar ZFS', link: '/Install zfs'},
                   {
