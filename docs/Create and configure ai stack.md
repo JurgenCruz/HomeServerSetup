@@ -13,22 +13,23 @@ We will configure the Artificial Intelligence Docker stack and bring the stack u
 1. Run: `./scripts/create_ai_folder.sh` to generate the containers' directories on the SSD.
 2. Edit the stack file: `nano ./files/ai-stack.yml`.
 3. Replace `TZ=America/New_York` with your system time zone. You can use this list as a reference: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
-4. If you have an Nvidia GPU, skip this step. Delete or comment out the uncommented `whisper` and `piper` sections and then uncomment the commented `whisper` and `piper` sections. Under the `ollama` and `comfyui` sections, delete or comment out the entire `runtime` and `deploy` properties.
-5. If you don't have an Nvidia GPU, under the `comfyui` section. change the property `image` to `sinfallas/comfyui:0.9.2-intel` if you have an Intel GPU or to `sinfallas/comfyui:0.9.2-amd` if you have AMD GPU.
-6. If you want, you can change the whisper container's model (`medium-int8`) to a smaller or bigger model depending on your hardware. Available options are: `tiny, base, small, medium, large & turbo`.
-7. Copy all contents of the file to the clipboard. Save and exit with `Ctrl + X, Y, Enter`.
-8. Add stack in Arcane from the browser.
+4. Replace `openwebui.myhome.duckdns.org` with the domain you registered in DuckDNS.
+5. If you have an Nvidia GPU, skip this step. Delete or comment out the uncommented `whisper` and `piper` sections and then uncomment the commented `whisper` and `piper` sections. Under the `ollama` and `comfyui` sections, delete or comment out the entire `runtime` and `deploy` properties.
+6. If you don't have an Nvidia GPU, under the `comfyui` section. change the property `image` to `sinfallas/comfyui:0.36.0-intel` if you have an Intel GPU or to `sinfallas/comfyui:0.36.0-amd` if you have AMD GPU.
+7. If you want, you can change the whisper container's model (`medium-int8`) to a smaller or bigger model depending on your hardware. Available options are: `tiny, base, small, medium, large & turbo`.
+8. Copy all contents of the file to the clipboard. Save and exit with `Ctrl + X, Y, Enter`.
+9. Add stack in Arcane from the browser.
     1. Access Arcane through https://arcane.myhome.duckdns.org.
     2. Click "Projects" on the left menu and create a new project.
     3. Name it "ai" and paste the content of the ai-stack.yml that you copied to the clipboard and create the stack. From now on, modifications to the stack must be made through Arcane and not in the file.
-9. Configure ComfyUI.
-    1. Access ComfyUI through https://comfyui.myhome.duckdns.org.
-    2. Click "Manager".
-    3. Click "Model Manager".
-    4. Search the model you would like to use for image generation and click "Install".
-    5. Close the dialogs and in the `Load Checkpoint` node, change the model to the one you just installed.
-    6. Click the file menu and select `Export (API)` and save the file on your PC. If you don't see this option, click `Settings` and under `Comfy` tab, enable `Dev Mode` and try again.
-10. Configure Open WebUI.
+10. Configure ComfyUI.
+     1. Access ComfyUI through https://comfyui.myhome.duckdns.org.
+     2. Click "Manager".
+     3. Click "Model Manager".
+     4. Search the model you would like to use for image generation and click "Install".
+     5. Close the dialogs and in the `Load Checkpoint` node, change the model to the one you just installed.
+     6. Click the file menu and select `Export (API)` and save the file on your PC. If you don't see this option, click `Settings` and under `Comfy` tab, enable `Dev Mode` and try again.
+11. Configure Open WebUI.
     1. Access Open WebUI through https://openwebui.myhome.duckdns.org.
     2. Use the wizard to create a user account and password. It is again recommended to use Bitwarden for the same.
     3. Click on your user's icon and select `Admin Panel`.

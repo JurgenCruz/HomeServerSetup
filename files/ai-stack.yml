@@ -97,6 +97,11 @@ services:
     container_name: openwebui
     environment:
       - TZ=America/New_York
+      - WEBUI_URL=https://openwebui.myhome.duckdns.org
+      - CORS_ALLOW_ORIGIN=https://openwebui.myhome.duckdns.org
+      - FORWARDED_ALLOW_IPS=172.21.4.0/24
+      - WEBUI_SESSION_COOKIE_SECURE=true
+      - WEBUI_SESSION_COOKIE_SAME_SITE=strict
     networks:
       - ai
     #ports:
@@ -105,7 +110,7 @@ services:
       - /Apps/openwebui:/app/backend/data:Z
     restart: always
   comfyui:
-    image: sinfallas/comfyui:0.9.2-nvidia
+    image: sinfallas/comfyui:0.36.0-nvidia
     container_name: comfyui
     environment:
       - TZ=America/New_York
@@ -115,6 +120,7 @@ services:
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
     networks:
       - ai
+    command: [ sh, -c, 'python /app/custom_nodes/comfyui-manager/cm-cli.py restore-dependencies && exec python main.py --listen 0.0.0.0 --front-end-version "Comfy-Org/ComfyUI_frontend@latest" --enable-manager --enable-manager-legacy-ui' ]
     #ports:
     #  - 8188:8188
     volumes:
