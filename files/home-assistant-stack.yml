@@ -26,6 +26,8 @@ services:
     container_name: zwavejs
     environment:
       - TZ=America/New_York
+      - USE_SECURE_COOKIE=true
+      - TRUST_PROXY=172.21.1.0/24
     networks:
       - homeassistant
     #ports:
@@ -34,6 +36,14 @@ services:
       - /Apps/zwavejs:/usr/src/app/store:Z
     devices:
       - /dev/serial/by-id/usb-zwave_dongle:/dev/zwave
+    tty: true
+    stop_signal: SIGINT
+    healthcheck:
+      test: 'wget --no-verbose --spider --header "Accept: text/plain" http://localhost:8091/health/zwave'
+      interval: 1m
+      timeout: 10s
+      start_period: 30s
+      retries: 3
     restart: always
 networks:
   homeassistant:
