@@ -7,6 +7,8 @@ services:
     environment:
       - ARCANE_PROJECTS_DIRECTORY=/app/data/stacks
       - ARCANE_ENCRYPTION_KEY={key}
+      - ARCANE_APP_URL=https://arcane.myhome.duckdns.org
+      - ARCANE_TRUSTED_PROXIES=172.21.0.0/24
       - PUID=XXX
       - PGID=XXX
       - TZ=America/New_York
