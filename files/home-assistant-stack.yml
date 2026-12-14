@@ -15,7 +15,8 @@ services:
     # security_opt:
     #   - label:disable
     volumes:
-      - /Apps/homeassistant:/config:Z
+      - /Apps/homeassistant/config:/config:Z
+      - /Apps/homeassistant/media:/media:Z
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
     devices:
